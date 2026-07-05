@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Birthday Surprise for Disha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(180deg, #FFF5F7 0%, #FDF2F8 100%);
+            font-family: 'Poppins', sans-serif; color: #5C4B51;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            padding: 20px 10px;
+        }
+.phone { width: 100%; max-width: 400px; min-height: 85vh; background: linear-gradient(180deg, #FFF5F7 0%, #FDF2F8 100%); border-radius: 40px; border: 10px solid #fff; box-shadow: 0 25px 50px rgba(0,0,0,0.1); position: relative; overflow: hidden; }
+.screen { display: none; width: 100%; height: 100%; padding: 40px 24px; flex-direction: column; align-items: center; text-align: center; }
+.screen.active { display: flex; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.tag { background: #fff; padding: 8px 18px; border-radius: 30px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2.5px; font-weight: 500; color: #F472B6; box-shadow: 0 8px 30px rgba(244, 114, 182, 0.1); margin-bottom: 30px; }
+h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 400; margin-bottom: 8px; line-height: 1.2; }
+.subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: #F472B6; margin-bottom: 35px; }
+.btn { background: #F472B6; border: none; padding: 14px 32px; border-radius: 30px; color: white; font-weight: 500; font-size: 0.8rem; letter-spacing: 1.5px; cursor: pointer; margin-top: 24px; text-transform: uppercase; box-shadow: 0 6px 20px rgba(244, 114, 182, 0.3); }
+#screen1 { justify-content: center; }
+.koala { font-size: 2.5rem; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+.envelope { margin-top: 30px; cursor: pointer; transition: all 0.6s ease; width: 240px; position: relative; }
+.envelope.open { transform: scale(0.9) translateY(-20px); opacity: 0; }
+.hint { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 35px; opacity: 0.6; font-weight: 500; }
+.avatar { width: 90px; height: 90px; border-radius: 50%; background: #fff; border: 3px solid #FBCFE8; display: flex; justify-content: center; align-items: center; margin-bottom: 20px; box-shadow: 0 8px 30px rgba(244, 114, 182, 0.1); font-size: 3rem; }
+.msg-card { background: rgba(255, 255, 255, 0.9); padding: 28px 24px; border-radius: 24px; line-height: 1.7; font-size: 0.95rem; margin: 24px 0; box-shadow: 0 8px 30px rgba(244, 114, 182, 0.1); font-weight: 300; }
+.audio-box { background: #fff; border-radius: 18px; padding: 0; overflow: hidden; width: 100%; box-shadow: 0 8px 30px rgba(244, 114, 182, 0.1); margin: 18px 0; height: 80px; }
+.slide-box { background: white; padding: 16px; border-radius: 20px; box-shadow: 0 8px 30px rgba(244, 114, 182, 0.1); margin: 24px 0; width: 100%; }
+.slide-img { width: 100%; height: 240px; border-radius: 14px; object-fit: cover; background: #FFF1F2; }
+.nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; background: white; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 8px 30px rgba(244, 114, 182, 0.1); font-size: 1.2rem; color: #F472B6; border: none; }
+.prev { left: 12px; }
+.next { right: 12px; }
+.counter { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 18px; opacity: 0.5; font-weight: 500; }
+.caption { font-size: 0.9rem; line-height: 1.6; margin-top: 12px; padding: 0 12px; font-weight: 300; }
+.wish-btn { background: linear-gradient(135deg, #FFF9FB 0%, #FFF5F8 100%); width: 100%; border-radius: 20px; padding: 35px 24px; margin-bottom: 16px; box-shadow: 0 4px 20px rgba(244, 114, 182, 0.08); cursor: pointer; border: 1px solid rgba(251, 207, 232, 0.3); transition: all 0.4s ease; min-height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.wish-btn:active { transform: scale(0.98); }
+.flower { width: 60px; height: 60px; margin: 0 auto 15px auto; }
+.pickme { font-size: 0.75rem; letter-spacing: 2.5px; text-transform: uppercase; color: #EC4899; font-weight: 500; }
+.wish-detail { display: none; background: linear-gradient(135deg, #FFFBFC 0%, #FFF8FB 100%); width: 100%; border-radius: 20px; padding: 30px 24px; margin-bottom: 16px; box-shadow: 0 4px 20px rgba(244, 114, 182, 0.08); border: 1px solid rgba(251, 207, 232, 0.3); text-align: center; }
+.wish-detail.show { display: block; animation: slideDown 0.4s ease; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.wish-text { font-size: 0.9rem; line-height: 1.8; color: #5C4B51; font-weight: 300; }
+.back-btn { background: transparent; border: 1px solid #F472B6; color: #F472B6; padding: 10px 24px; border-radius: 30px; font-size: 0.75rem; margin-top: 20px; cursor: pointer; }
+.final { background: rgba(255, 255, 255, 0.9); border-radius: 28px; padding: 40px 28px; margin-top: 20px; box-shadow: 0 8px 30px rgba(244, 114, 182, 0.1); }
+.deco { position: absolute; opacity: 0.3; pointer-events: none; font-size: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="phone">
+        <span class="deco" style="top: 8%; left: 8%;">🌸</span>
+        <span class="deco" style="top: 12%; right: 10%;">✨</span>
+        <span class="deco" style="bottom: 10%; left: 12%;">💕</span>
+        <span class="deco" style="bottom: 15%; right: 8%;">🌸</span>
+
+        <div id="screen1" class="screen active">
+            <div class="tag">A BIRTHDAY SURPRISE</div>
+            <h1>a little something for you</h1>
+            <div class="subtitle">happy birthday ♡</div>
+            <div class="koala">🐨❤️🐨</div>
+            <div class="envelope" id="env">
+                <svg viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5" y="5" width="190" height="130" rx="12" fill="#FFFBFC" stroke="#F9A8D4" stroke-width="2"/>
+                    <path d="M5 45L100 100L195 45" stroke="#FBCFE8" stroke-width="2.5"/>
+                    <circle cx="100" cy="80" r="20" fill="#F472B6"/>
+                    <circle cx="100" cy="80" r="17" fill="#EC4899"/>
+                    <path d="M100 72L104 78H96L100 72Z" fill="white"/>
+                </svg>
+            </div>
+            <div class="hint">TAP THE SEAL TO OPEN</div>
+        </div>
+
+        <div id="screen2" class="screen">
+            <div class="tag">A LITTLE BIRTHDAY WISH</div>
+            <div class="avatar">🐷</div>
+            <h1>Happy Birthday</h1>
+            <div class="subtitle" style="margin-bottom: 20px;">Disha ♡</div>
+            <div class="msg-card">
+                Today belongs to you. All my unspoken wishes are for you. We never shared those laughs, but I counted them anyway. You light up my world, and you'll never know it. Wait a moment... let me say it the way I've always wanted to..
+            </div>
+            <div class="audio-box">
+                <iframe width="100%" height="80" src="https://www.youtube.com/embed/xitd9mEZIHk?rel=0&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media" style="border-radius: 18px;"></iframe>
+            </div>
+            <div style="font-size: 0.75rem; font-style: italic; opacity: 0.7; margin-bottom: 20px;">
+                press play — i picked this one because it always reminds me of you.
+            </div>
+            <button class="btn" onclick="show(3)">SEE OUR ALBUM →</button>
+        </div>
+
+        <div id="screen3" class="screen">
+            <div class="tag">OUR ALBUM</div>
+            <h1 style="font-size: 1.6rem;">our little album</h1>
+            <div class="subtitle">a few moments that only i remember ♡</div>
+            <div style="position: relative; width: 100%;">
+                <button class="nav-btn prev" onclick="slide(-1)">‹</button>
+                <button class="nav-btn next" onclick="slide(1)">›</button>
+                <div class="slide-box">
+                    <img id="pic" class="slide-img" src="https://i.postimg.cc/Wdh3MnrS/1.jpg" alt="Memory" />
+                </div>
+            </div>
+            <div class="counter" id="count">MEMORY 01 / 03</div>
+            <div class="caption" id="cap">the way you smile in every photo — i hope you know it lights up the room.</div>
+            <button class="btn" onclick="show(4)">PICK A WISH →</button>
+        </div>
+
+        <div id="screen4" class="screen">
+            <div class="tag">THREE WISHES</div>
+            <h1 style="font-size: 1.6rem;">a tiny bouquet of birthday wishes</h1>
+            <div class="subtitle">pick each flower — there's a little wish inside ♡</div>
+            <button class="wish-btn" onclick="showWish(1)"><svg class="flower" viewBox="0 0 100" fill="none"><circle cx="50" cy="50" r="10" fill="#FBCFE8"/><path d="M50 20 Q40 30 45 45 Q50 40 55 45 Q60 30 50 20Z" fill="#F9A8D4"/><path d="M50 20 Q40 30 45 45 Q50 40 55 45 Q60 30 50 20Z" fill="#F9A8D4" transform="rotate(60 50 50)"/><path d="M50 20 Q40 30 45 45 Q50 40 55 45 Q60 30 50 20Z" fill="#F9A8D4" transform="rotate(120 50 50)"/><path d="M50 20 Q40 30 45 45 Q50 40 55 45 Q60 30 50 20Z" fill="#F9A8D4" transform="rotate(180 50 50)"/><path d="M50 20 Q40 30 45 45 Q50 40 55 45 Q60 30 50 20Z" fill="#F9A8D4" transform="rotate(240 50 50)"/><path d="M50 20 Q40 30 45 45 Q50 40 55 45 Q60 30 50 20Z" fill="#F9A8D4" transform="rotate(300 50 50)"/></svg><div class="pickme">PICK ME</div></button>
+            <button class="wish-btn" onclick="showWish(2)"><svg class="flower" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="12" fill="#FBCFE8"/><ellipse cx="50" cy="25" rx="10" ry="18" fill="#F9A8D4"/><ellipse cx="50" cy="25" rx="10" ry="18" fill="#F9A8D4" transform="rotate(45 50 50)"/><ellipse cx="50" cy="25" rx="10" ry="18" fill="#F9A8D4" transform="rotate(90 50 50)"/><ellipse cx="50" cy="25" rx="10" ry="18" fill="#F9A8D4" transform="rotate(135 50 50)"/><ellipse cx="50" cy="25" rx="10" ry="18" fill="#F9A8D4" transform="rotate(180 50 50)"/><ellipse cx="50" cy="25" rx="10" ry="18" fill="#F9A8D4" transform="rotate(225 50 50)"/><ellipse cx="50" cy="25" rx="10" ry="18" fill="#F9A8D4" transform="rotate(270 50 50)"/><ellipse cx="50" cy="25" rx="10" ry="18" fill="#F9A8D4" transform="rotate(315 50 50)"/></svg><div class="pickme">PICK ME</div></button>
+            <button class="wish-btn" onclick="showWish(3)"><svg class="flower" viewBox="0 0 100 100" fill="none"><path d="M50 75 Q40 55 35 40 Q45 35 50 40 Q55 35 65 40 Q60 55 50 75 Z" fill="#F9A8D4"/><path d="M50 75 Q45 55 43 Q48 40 50 43 Q52 40 57 43 Q55 55 50 75 Z" fill="#FBCFE8"/><rect x="48" y="75" width="4" height="15" rx="2" fill="#F9A8D4"/></svg><div class="pickme">PICK ME</div></button>
+            <button class="btn" onclick="show(5)">Next →</button>
+        </div>
+
+        <div id="wish1" class="screen"><div class="tag">🌸 THE WAY YOU LAUGH 🌸</div><div class="wish-detail show"><div class="wish-text">your laugh makes everything feel lighter. i hope this year gives you a hundred more moments like this. someone who's always listening</div><button class="back-btn" onclick="show(4)">← BACK</button></div></div>
+        <div id="wish2" class="screen"><div class="tag">🌼 THE WAY YOU SHOW UP 🌼</div><div class="wish-detail show"><div class="wish-text">you notice everything. the little worries, the quiet days. i hope this year the world notices you too</div><button class="back-btn" onclick="show(4)">← BACK</button></div></div>
+        <div id="wish3" class="screen"><div class="tag">🌷 THE YEAR AHEAD 🌷</div><div class="wish-detail show"><div class="wish-text">may this year be kinder than the last. may every new chapter bring you good food, better naps, and people who love you the way you deserve</div><button class="back-btn" onclick="show(4)">← BACK</button></div></div>
+
+        <div id="screen5" class="screen">
+            <div class="avatar" style="margin-top: 20px;">🐨</div>
+            <div class="final">
+                <h1 style="font-size: 1.7rem; margin-bottom: 14px;">happy birthday ♡</h1>
+                <p style="font-size: 0.95rem; line-height: 1.8; text-align: center; opacity: 0.9; font-weight: 300;">
+                    Thank you for you - for your patience, the late-night talks, and all the little things. I hope today feels as calm and special to you, as much as I hoped it would.
+                </p>
+                <button class="btn" style="margin-top: 30px;" onclick="show(1)">READ MY LETTER ✉</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('env').onclick = function() {
+            this.classList.add('open');
+            setTimeout(function() { show(2); }, 600);
+        };
+
+        var slides = [
+            {img: "https://i.postimg.cc/Wdh3MnrS/1.jpg", count: "MEMORY 01 / 03", cap: "the way you smile in every photo — i hope you know it lights up the room."},
+            {img: "https://i.postimg.cc/gLzcrqmk/2.jpg", count: "MEMORY 02 / 03", cap: "ordinary days with you have always been my favourite ones."},
+            {img: "https://i.postimg.cc/4Y69KwTM/3.jpg", count: "MEMORY 03 / 03", cap: "thank you for all time rejection - my proposal"}
+        ];
+        var idx = 0;
+        function slide(dir) {
+            idx += dir;
+            if(idx < 0) idx = 2;
+            if(idx > 2) idx = 0;
+            document.getElementById('pic').src = slides[idx].img;
+            document.getElementById('count').innerText = slides[idx].count;
+            document.getElementById('cap').innerText = slides[idx].cap;
+        }
+
+        function showWish(n) { show('wish' + n); }
+
+        function show(n) {
+            document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+            if(n === 1) document.getElementById('screen1').classList.add('active');
+            else if(n === 2) document.getElementById('screen2').classList.add('active');
+            else if(n === 3) document.getElementById('screen3').classList.add('active');
+            else if(n === 4) document.getElementById('screen4').classList.add('active');
+            else if(n === 5) document.getElementById('screen5').classList.add('active');
+            else if(n === 'wish1') document.getElementById('wish1').classList.add('active');
+            else if(n === 'wish2') document.getElementById('wish2').classList.add('active');
+            else if(n === 'wish3') document.getElementById('wish3').classList.add('active');
+        }
+    </script>
+</body>
+</html>
